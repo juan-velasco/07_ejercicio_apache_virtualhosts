@@ -4,6 +4,7 @@ services:
     ports:
       - "8080:80"
     volumes:
+       - ./etc/httpd.conf:/usr/local/apache2/conf/httpd.conf
        - ./example1:/usr/local/apache2/htdocs/example1
        - ./example2:/usr/local/apache2/htdocs/example2
        - ./etc/default.conf:/usr/local/apache2/conf/extra/vhosts/default.conf
@@ -12,11 +13,3 @@ services:
     environment:
       - APACHE_RUN_USER=www-data
       - APACHE_RUN_GROUP=www-data
-    # command: >
-    #   sh -c "echo 'Include conf/extra/default.localhost.conf' >> /usr/local/apache2/conf/httpd.conf &&
-    #          echo 'Include conf/extra/example1.localhost.conf' >> /usr/local/apache2/conf/httpd.conf &&
-    #          echo 'Include conf/extra/example2.localhost.conf' >> /usr/local/apache2/conf/httpd.conf &&
-    #          httpd-foreground"
-
-    command: >
-      sh -c "echo 'Include conf/extra/vhosts/*.conf' >> /usr/local/apache2/conf/httpd.conf && httpd-foreground"             
